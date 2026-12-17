@@ -16,7 +16,7 @@ title('Open-loop step response of DC motor')
 %changes made - second commit
 
 % PID speed controller (closed loop)
-C = pid(100, 200, 10);               % Kp, Ki, Kd
+C = pid(50, 100, 5);               % Kp, Ki, Kd
 closed_loop = feedback(C*motor, 1);
 
 figure
