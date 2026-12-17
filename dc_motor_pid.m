@@ -12,3 +12,19 @@ motor = K / ((J*s + b)*(L*s + R) + K^2);   % speed (rad/s) per volt
 
 step(motor)
 title('Open-loop step response of DC motor')
+
+%changes made - second commit
+
+% PID speed controller (closed loop)
+C = pid(100, 200, 10);               % Kp, Ki, Kd
+closed_loop = feedback(C*motor, 1);
+
+figure
+step(closed_loop, 0:0.01:3)
+title('Closed-loop step response with PID')
+saveas(gcf, 'closed_loop_step.png')
+
+disp(stepinfo(closed_loop))          % rise time, overshoot, settling time
+
+
+
